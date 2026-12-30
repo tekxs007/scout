@@ -135,10 +135,35 @@ main{padding:12px 12px 20px}
 .xp .xp-bar small{font-size:9px!important;writing-mode:vertical-rl;transform:rotate(180deg);left:50%;right:auto;translate:-50% 0;line-height:1}
 .xp .xp-bar i b,.xp .xp-min span{font-size:10px}
 }
+</style><style id="linha-arrastavel">
+.xp .xp-chart u{pointer-events:auto;touch-action:none;cursor:ns-resize;z-index:3}
+.xp-chart u::before{content:'';position:absolute;left:0;right:0;top:-15px;height:28px}
+.xp-chart u::after{content:'↕';position:absolute;right:0;top:-14px;width:26px;height:26px;border-radius:50%;background:#fff;color:#111a2a;display:grid;place-items:center;font-weight:800;box-shadow:0 1px 6px #0009}
+.xp-chart u span{background:var(--orange);color:#201405!important;font-weight:800;padding:2px 6px;border-radius:5px;bottom:4px!important}
+</style><style id="eixo-separado">
+.xp .xp-chart,.xp .xp-min{padding-left:46px;box-sizing:border-box}
+.xp .xp-chart{padding-right:28px}
+.xp .xp-min{padding-right:28px}
+.xp-chart em{position:absolute;left:0;width:36px;text-align:right;bottom:calc(20px + var(--f) * 220px - 8px);font-style:normal;font-weight:700;font-size:13px;line-height:16px;color:var(--muted)}
+.xp .xp-chart u{left:46px}
+.xp .xp-chart u span{left:auto;right:calc(100% + 4px);bottom:-10px!important;background:#26303f;color:var(--text)!important;border:1px solid var(--orange);font-size:12px;line-height:16px;padding:1px 5px;white-space:nowrap}
+.xp .xp-chart u::after{right:-27px}
+@container (max-width:620px){.xp .xp-chart em{bottom:calc(36px + var(--f) * 220px - 8px);font-size:11px}}
+</style><style id="detalhes-grafico">
+.xp{--base:42px}.xp .xp-chart{height:calc(240px + var(--base))}
+.xp .xp-bar i{bottom:var(--base)}.xp .xp-chart u{margin-bottom:calc(var(--base) - 20px)}
+.xp .xp-chart em{bottom:calc(var(--base) + var(--f) * 220px - 8px)}
+.xp-logo{position:absolute;left:50%;translate:-50% 0;bottom:calc(var(--base) - 22px)}
+.xp .xp-logo .team-logo-badge{width:18px;height:18px;border:0;background:none}
+.xp-logo .team-logo-badge img[data-scout-media]{padding:0}.xp-logo .media-fallback{font-size:7px}
+.xp-bar.new-season::before{content:'Atual';position:absolute;left:-3px;top:0;bottom:0;border-left:2px dashed var(--muted);padding-left:3px;font-size:10px;color:var(--muted);white-space:nowrap}
+#xpPop{position:fixed;z-index:120;width:210px;background:#1c2738;border:1px solid var(--line);border-radius:10px;padding:8px 12px;box-shadow:0 8px 28px #000a;font-size:13px}
+#xpPop div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}#xpPop span{color:var(--muted)}
+@container (max-width:620px){.xp .xp-chart,.xp .xp-logo,.xp .xp-bar i,.xp .xp-chart u,.xp .xp-chart em{--base:56px}.xp .xp-chart{height:296px}.xp .xp-logo{bottom:38px}.xp .xp-logo .team-logo-badge{width:14px;height:14px}}
 </style></head><body>
 <div class="mobile-overlay" id="mobileOverlay"></div>
 <aside id="sidebar"><div class="brand"><div class="brandmark">S</div><strong>Scout<span>IQ</span></strong></div><div class="eyebrow navtitle">Painel</div><nav class="navlinks"><button data-view="real" class="active"><span class="navicon">◈</span>Jogos do dia</button><button data-view="picks"><span class="navicon">↗</span>Linhas frequentes</button><button data-view="ticket"><span class="navicon">▤</span>Criador de bilhete</button><button data-view="mine"><span class="navicon">★</span>Meu bilhete <span id="mineCount"></span></button></nav><div class="side-bottom"><div class="side-footer">ScoutIQ · NBA</div></div></aside>
-<div class="main"><header class="topbar"><button class="menu" id="menu" aria-label="Abrir menu">☰</button><div class="crumb">ScoutIQ <span> / </span><b id="crumb">Jogos do dia</b></div><div class="top-actions"><span class="date-tag">NBA</span><span class="demo-pill" id="topMode">AGUARDANDO DADOS</span></div></header><main><div class="heading"><div><h1 id="title">Jogos do dia</h1><p id="subtitle">Agenda da NBA, estatísticas e linhas por partida.</p></div></div><label class="prev-toggle"><input type="checkbox" id="usePrev"> Completar histórico com a temporada anterior (recarrega a página)</label><section id="real">
+<div class="main"><header class="topbar"><button class="menu" id="menu" aria-label="Abrir menu">☰</button><div class="crumb">ScoutIQ <span> / </span><b id="crumb">Jogos do dia</b></div><div class="top-actions"><span class="date-tag">NBA</span><span class="demo-pill" id="topMode">AGUARDANDO DADOS</span></div></header><main><div class="heading"><div><h1 id="title">Jogos do dia</h1><p id="subtitle">Agenda da NBA, estatísticas e linhas por partida.</p></div></div><label class="prev-toggle"><input type="checkbox" id="usePrev"> Completar histórico com a temporada anterior</label><section id="real">
 <div class="real-wrap">
   <div class="real-card sourcebar" id="sourceBar" hidden><div class="real-toolbar"><div><h2 style="margin-bottom:4px">Conexão de dados</h2><p id="sourceInfo">Dados temporariamente indisponíveis</p></div><div class="segments" id="sourceSelector"><button id="useESPN" class="active">Tentar novamente</button></div></div></div>
   <div id="espnLoading" class="real-loader">Carregando jogos do dia…</div>
@@ -580,6 +605,7 @@ function explorer(box,items){
    if(m!==row.metric){const all=RankCore.careerRows(logs,cut,m,20).map(v=>v.value).sort((a,b)=>a-b);line=Math.max(.5,Math.round((all[Math.floor(all.length/2)]||0)*.85)-.5)}
    line=lineOverrides.get(game.id+'|p-'+row.person+'-'+m)??line;
   }
+  else if(row.type!=='player')line=lineOverrides.get(game.id+'|'+row.key)??line;
   const n=data.length,h=data.filter(v=>row.side==='under'?v.value<line:v.value>line).length;
   return {data,line,logs,n,h,f:n?h/n:0};
  };
@@ -597,16 +623,16 @@ function explorer(box,items){
  const list=views.map(({x,v:q})=>{const r=x.row;return btn('sel',id(x),'',id(x)===st.sel).replace('></button>','>'+rowAvatar(r)+'<span class="xp-name"><b>'+esc(r.name)+'</b><small>'+(fav(x)?'★ ':'')+(r.side==='under'?'Menos de ':'Mais de ')+fmt(q.line)+' '+esc(r.label)+'</small></span><span class="xp-pct"><b>'+(q.n?Math.round(q.f*100)+'%':'—')+'</b><small>'+q.h+'/'+q.n+'</small><span class="xp-mini">'+q.data.slice(0,10).reverse().map(v=>'<i class="'+((r.side==='under'?v.value<q.line:v.value>q.line)?'y':'')+'"></i>').join('')+'</span></span></button>')}).join('');
  const label=(RankCore.markets.find(m=>m[0]===metric)||[0,row.label])[1];
  const tabs=logs?RankCore.markets.map(m=>btn('metric',m[0],m[1],m[0]===metric)).join(''):'';
- const bars=data.slice().reverse().map(v=>{const tip=dateText(v.date)+(v.log?' · '+(v.log.home?'vs ':'@ ')+teamCode(v.log.opponent):'')+' · '+v.value;return '<button type="button" class="xp-bar'+(hit(v.value)?' y':'')+(v.prev?' prev':'')+'" data-tip="'+esc(tip)+'" title="'+esc(tip)+'"><i style="height:calc('+v.value/max+' * 220px)"><b>'+v.value+'</b></i><small>'+esc(dateText(v.date))+'</small></button>'}).join('');
+ const bars=data.slice().reverse().map((v,i,arr)=>{const g=v.log||v,o=g.opponent,info=[['Data',dateText(v.date)],o&&['Adversário',teamName(o)],typeof g.home==='boolean'&&['Local',g.home?'Casa':'Fora'],[label,v.value],...(v.log?[['Minutos',v.log.min],['Pontos',v.log.points],['Rebotes',v.log.totReb],['Assistências',v.log.assists],['Bolas de 3',v.log.tpm]]:[]),v.prev&&['Temporada','Anterior']].filter(x=>x&&x[1]!=null);const newSeason=!v.prev&&i>0&&arr[i-1].prev;const tip=dateText(v.date)+(v.log?' · '+(v.log.home?'vs ':'@ ')+teamCode(v.log.opponent):'')+' · '+v.value;return '<button type="button" class="xp-bar'+(hit(v.value)?' y':'')+(v.prev?' prev':'')+(newSeason?' new-season':'')+'" data-info="'+esc(JSON.stringify(info))+'" data-tip="'+esc(tip)+'" title="'+esc(tip)+'"><i style="height:calc('+v.value/max+' * 220px)"><b>'+v.value+'</b></i><small>'+esc(dateText(v.date))+'</small>'+(o?'<span class="xp-logo">'+badge(o)+'</span>':'')+'</button>'}).join('');
  const mins=v=>{const [a,b]=String(v.log?.min||0).split(':');return Math.round(Number(a)+Number(b||0)/60)};
  const minChart=logs&&n?'<p class="xp-tip">Minutos por jogo</p><div class="xp-min" style="min-width:'+n*30+'px">'+data.slice().reverse().map(v=>'<span><i style="height:'+Math.min(100,mins(v)/48*100)+'%"></i><small>'+mins(v)+'</small></span>').join('')+'</div>':'';
  const inTicket=mine().legs.some(l=>l.game===String(game.id)&&l.key===(logs?'p-'+row.person+'-'+metric:row.key));
  const actions='<div class="xp-chips">'+btn('add',1,inTicket?'✓ No bilhete (remover)':'+ Adicionar ao bilhete',inTicket)+btn('fav',row.name,favs.includes(row.name)?'★ Favorito':'☆ Favoritar',favs.includes(row.name))+'</div>';
  const stat=(t,v)=>'<div><small>'+t+'</small><b>'+esc(v)+'</b></div>';
  const filters='<h4>Período</h4><div class="xp-chips">'+[[5,'L5'],[10,'L10'],[20,'L20'],[30,'L30'],[999,'Máx']].map(x=>btn('period',x[0],x[1],st.period===x[0])).join('')+'</div>'
-  +(logs?'<h4>Alterar linha: '+fmt(line)+'</h4><div class="xp-chips">'+btn('step',-1,'−')+btn('step',1,'+')+btn('step',0,'Original')+'</div><h4>Local</h4><div class="xp-chips">'+[['all','Todos'],['home','Casa'],['away','Fora']].map(x=>btn('loc',x[0],x[1],st.loc===x[0])).join('')+btn('h2h',1,'H2H',st.h2h)+'</div><h4>Temporada</h4><div class="xp-chips">'+[['now','Atual'],['prev','Anterior'],['all','Todas']].map(x=>btn('season',x[0],x[1],st.season===x[0])).join('')+'</div>'+(usePrev?'':'<small>Para ver a anterior, marque a opção no topo.</small>'):'');
+  +(logs?'<h4>Alterar linha: '+fmt(line)+'</h4><div class="xp-chips">'+btn('step',-1,'−')+btn('step',1,'+')+btn('step',0,'Original')+'</div><h4>Local</h4><div class="xp-chips">'+[['all','Todos'],['home','Casa'],['away','Fora']].map(x=>btn('loc',x[0],x[1],st.loc===x[0])).join('')+btn('h2h',1,'H2H',st.h2h)+'</div><h4>Temporada</h4><div class="xp-chips">'+[['now','Atual'],['prev','Anterior'],['all','Todas']].map(x=>btn('season',x[0],x[1],st.season===x[0])).join('')+'</div>'+(usePrev?'':'<small>Para ver a anterior, marque a opção no topo.</small>'):'<h4>Linha</h4><div class="xp-chips">'+btn('orig',1,'Original')+'</div>');
  const el=$(box),top=el.querySelector('.xp-list')?.scrollTop||0;
- el.innerHTML='<div class="xp"><div class="xp-side"><input type="search" class="xp-search" data-box="'+box+'" aria-label="Buscar jogador ou time" placeholder="Buscar jogador ou time" value="'+esc(st.q||'')+'"><div class="xp-list">'+list+'</div></div><div class="xp-main"><div class="xp-tabs">'+tabs+'</div><div class="xp-head">'+rowAvatar(row)+'<div class="xp-title"><h3>'+esc(row.name)+'</h3><small>'+esc(matchName(game)+' · '+dateText(game.date.start)+' '+hour(game.date.start))+'</small></div>'+stat(esc(label),(row.side==='under'?'Abaixo de ':'Acima de ')+fmt(line))+stat('Acerto',n?Math.round(h/n*100)+'% ('+h+'/'+n+')':'sem jogos')+stat('Média',n?fmt(avg):'—')+(finished(game)&&row.actual!=null&&metric===row.metric?stat('Resultado',row.actual):'')+'</div>'+actions+'<div class="xp-scroll"><div class="xp-chart" style="min-width:'+n*30+'px"><u style="bottom:calc(20px + '+line/max+' * 220px)"><span>'+fmt(line)+'</span></u>'+(bars||'<p>Nenhum jogo com esses filtros.</p>')+'</div>'+minChart+'</div><p class="xp-tip" aria-live="polite">Toque numa barra para ver o jogo.</p></div><details class="xp-filters" '+((st.open??innerWidth>700)?'open':'')+'><summary>Filtros</summary>'+filters+'</details></div>';
+ el.innerHTML='<div class="xp"><div class="xp-side"><input type="search" class="xp-search" data-box="'+box+'" aria-label="Buscar jogador ou time" placeholder="Buscar jogador ou time" value="'+esc(st.q||'')+'"><div class="xp-list">'+list+'</div></div><div class="xp-main"><div class="xp-tabs">'+tabs+'</div><div class="xp-head">'+rowAvatar(row)+'<div class="xp-title"><h3>'+esc(row.name)+'</h3><small>'+esc(matchName(game)+' · '+dateText(game.date.start)+' '+hour(game.date.start))+'</small></div>'+stat(esc(label),(row.side==='under'?'Abaixo de ':'Acima de ')+fmt(line))+stat('Acerto',n?Math.round(h/n*100)+'% ('+h+'/'+n+')':'sem jogos')+stat('Média',n?fmt(avg):'—')+(finished(game)&&row.actual!=null&&metric===row.metric?stat('Resultado',row.actual):'')+'</div>'+actions+'<div class="xp-scroll"><div class="xp-chart" style="min-width:'+n*30+'px">'+[1,.5,0].map(f=>'<em style="--f:'+f+'">'+Math.round(max*f)+'</em>').join('')+'<u tabindex="0" role="slider" aria-label="Linha de referência" aria-valuenow="'+line+'" data-box="'+box+'" data-max="'+max+'" data-line="'+line+'" data-side="'+(row.side||'over')+'" style="bottom:calc(20px + '+line/max+' * 220px)"><span>'+fmt(line)+'</span></u>'+(bars||'<p>Nenhum jogo com esses filtros.</p>')+'</div>'+minChart+'</div><p class="xp-tip" aria-live="polite">Toque numa barra para ver o jogo.</p></div><details class="xp-filters" '+((st.open??innerWidth>700)?'open':'')+'><summary>Filtros</summary>'+filters+'</details></div>';
  el.querySelector('details').ontoggle=e=>st.open=e.target.open;
  search(el.querySelector('.xp-search'));
  el.querySelector('.xp-list').scrollTop=top;
@@ -930,7 +956,7 @@ window.addEventListener('scoutiq-view',e=>{const view=e.detail;if(view!=='picks'
 syncPanels();
 
 setStatus();window.addEventListener('scoutiq-view',()=>setStatus());
-$('usePrev').checked=usePrev;$('usePrev').onchange=e=>{try{localStorage.setItem('scoutiq-prev',e.target.checked?'1':'0');location.reload()}catch{}};
+$('usePrev').checked=usePrev;$('usePrev').onchange=async e=>{const box=e.target;usePrev=box.checked;try{localStorage.setItem('scoutiq-prev',usePrev?'1':'0')}catch{}box.disabled=true;const id=selected?.id;try{panelData.clear();await refresh(false);const g=seasonGames.find(g=>String(g.id)===String(id));if(g)selectGame(g)}finally{box.disabled=false}};
 $('savedCheck').onclick=()=>checkSaved();renderSaved();
 $('mineCheck').onclick=()=>checkSaved('scoutiq-mine',renderMine,'mineCheck');
 $('mineCopy').onclick=async()=>{try{await navigator.clipboard.writeText('ScoutIQ — Meu bilhete\n'+mine().legs.map(l=>l.match+': '+legText(l)).join('\n'));$('mineMsg').textContent='Bilhete copiado.'}catch{$('mineMsg').textContent='Não foi possível copiar.'}};
@@ -947,4 +973,43 @@ const g=q('realGames');new MutationObserver(()=>{const c=g.querySelector('.game-
 /* depois de gerar, leva até o bilhete */
 let wait=false;q('ticketRun').addEventListener('click',()=>wait=true);
 const r=q('ticketResult');new MutationObserver(()=>{if(wait&&m.matches&&r.querySelector('.ticket-group')){wait=false;r.closest('.ticket-output').scrollIntoView({behavior:'smooth'})}}).observe(r,{childList:true});})();
+</script><script>
+(()=>{let d=null;
+const num=x=>x.toLocaleString('pt-BR');
+function set(u,v){
+ const max=+u.dataset.max,line=Math.max(.5,Math.min(Math.floor(max-.5)+.5,Math.floor(v)+.5)),under=u.dataset.side==='under',main=u.closest('.xp-main');
+ u.dataset.line=line;u.setAttribute('aria-valuenow',line);u.style.bottom='calc(20px + '+line/max+' * 220px)';u.firstChild.textContent=num(line);
+ let h=0;const bars=main.querySelectorAll('.xp-bar');
+ bars.forEach(b=>{const x=Number(b.querySelector('b').textContent),ok=under?x<line:x>line;b.classList.toggle('y',ok);h+=ok});
+ const st=main.querySelectorAll('.xp-head>div:not([class]) b');
+ if(st[0])st[0].textContent=(under?'Abaixo de ':'Acima de ')+num(line);
+ if(st[1]&&bars.length)st[1].textContent=Math.round(h/bars.length*100)+'% ('+h+'/'+bars.length+')';
+}
+function commit(u){
+ const box=u.dataset.box,st=xp[box];if(!st||+u.dataset.line===st.cur.line)return;
+ const c=st.cur,line=+u.dataset.line;storeLine(c.editable?c.key:c.game.id+'|'+c.row.key,line);
+ const t=mine(),l=t.legs.find(l=>l.game===String(c.game.id)&&l.key===legKey(c));
+ if(l){l.line=line;l.stat=c.data.filter(v=>c.row.side==='under'?v.value<line:v.value>line).length+'/'+c.n;save('scoutiq-mine',t);renderMine()}
+ if(box==='rankList')renderRank();else if(box==='picksList')renderPicks();else{renderTicket();explorer(box,st.items)}
+}
+function move(e){const c=d.parentElement,r=c.getBoundingClientRect(),base=parseFloat(getComputedStyle(c.querySelector('.xp-bar i')||d).bottom)||20;set(d,(r.bottom-base-e.clientY)/220*d.dataset.max)}
+document.addEventListener('pointerdown',e=>{const u=e.target.closest('.xp-chart u');if(!u)return;e.preventDefault();d=u;u.setPointerCapture(e.pointerId)});
+document.addEventListener('pointermove',e=>{if(d)move(e)});
+const end=()=>{if(d){const u=d;d=null;commit(u)}};
+document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+document.addEventListener('keydown',e=>{const u=e.target.closest?.('.xp-chart u');const k={ArrowUp:1,ArrowDown:-1}[e.key];if(!u||!k)return;e.preventDefault();set(u,+u.dataset.line+k)});
+document.addEventListener('focusout',e=>{if(e.target.matches?.('.xp-chart u')&&!d)commit(e.target)});
+})();
+</script><script>
+(()=>{const close=()=>document.getElementById('xpPop')?.remove();
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-k="orig"]')){const c=xp[e.target.closest('[data-xp]').dataset.xp].cur;storeLine(c.game.id+'|'+c.row.key,'auto')}
+ close();const b=e.target.closest('.xp-bar');if(!b)return;
+ const p=document.createElement('div');p.id='xpPop';
+ for(const [k,v] of JSON.parse(b.dataset.info)){const row=p.appendChild(document.createElement('div'));row.appendChild(document.createElement('span')).textContent=k;row.appendChild(document.createElement('b')).textContent=v}
+ document.body.appendChild(p);const r=b.getBoundingClientRect();
+ p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.left+r.width/2-105))+'px';
+ p.style.top=Math.max(8,Math.min(innerHeight-p.offsetHeight-76,r.top+10))+'px';
+},true);
+addEventListener('scroll',close,true);})();
 </script></body></html>
