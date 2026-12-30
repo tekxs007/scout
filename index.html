@@ -128,7 +128,7 @@
     <div class="ticket-section">
       <h3>Escolher partidas</h3>
       <div class="segments" id="ticketMode"><button class="active" type="button" data-ticketmode="auto">Automático</button><button type="button" data-ticketmode="manual">Selecionar jogos</button></div>
-      <p id="ticketModeNote">Usa os primeiros jogos agendados com histórico suficiente, na ordem da agenda.</p>
+      <p id="ticketModeNote">Alterna as partidas disponíveis a cada geração, respeitando os mercados escolhidos.</p>
       <div id="ticketGameChoices" class="ticket-games" hidden></div>
     </div>
     <div class="ticket-action"><div id="ticketTarget" class="real-muted">4 linhas planejadas</div><button class="btn primary" id="ticketRun" type="button">Gerar bilhete</button></div>
@@ -619,33 +619,42 @@ function renderTicket(){
  $('ticketResult').innerHTML=ticketGroups.length?ticketGroups.map(({game,legs,needed})=>'<div class="ticket-group"><div class="ticket-group-head">'+badge(game.teams.visitors)+badge(game.teams.home)+'<b>'+esc(matchName(game))+'</b><small>'+esc(hour(getDate(game)))+'</small></div>'+legs.map(r=>'<div class="ticket-leg"><div class="ticket-leg-person">'+rowAvatar(r)+'<div><strong>'+esc(r.name)+'</strong><span>'+esc((r.side==='under'?'Abaixo de ':'Acima de ')+fmt(r.line)+' · '+r.label)+'</span><span>'+esc(r.kind==='market'?'Linha de mercado · odd '+decimalOdd(r.odd):(r.customized?'Linha personalizada':'Referência calculada')+' · odd indisponível')+'</span>'+lineSelector(r,game)+'</div></div><div class="ticket-stat"><b>'+Math.round(r.frequency*100)+'%</b><span>'+r.hits+'/'+r.n+' jogos</span></div></div>').join('')+(legs.length<needed?'<div class="ticket-warning">Apenas '+legs.length+' de '+needed+' linhas tinham histórico suficiente para os mercados escolhidos.</div>':'')+'</div>').join(''):'<div class="ticket-empty"><span class="ticket-icon">▤</span><h3>Monte sua combinação</h3><p>As partidas e linhas selecionadas serão exibidas aqui.</p></div>';
 }
 function stopTicket(){ticketToken++;ticketBusy=false;$('ticketRun').textContent='Gerar bilhete';panelState('ticketProgress','Geração pausada. As seleções já carregadas foram mantidas.');renderTicket()}
+function shuffleTicket(items){
+ const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;
+}
+let previousTicket=new Map();
 async function runTicket(){
  if(ticketBusy){stopTicket();return}
  const num=Number($('ticketGames').value),needed=Number($('ticketLines').value),sample=Number($('ticketSample').value),markets=allowedMarket(),games=slateGames();
  if(!markets.size){panelState('ticketProgress','Selecione pelo menos um mercado.','error');return}
  if(!num||num>games.length){panelState('ticketProgress','Escolha uma quantidade válida de jogos.','error');return}
  if(ticketMode==='manual'&&chosenGames.size!==num){panelState('ticketProgress','Marque exatamente '+num+' jogos.','error');return}
- const candidates=ticketMode==='manual'?games.filter(g=>chosenGames.has(String(g.id))):games;
+ const candidates=ticketMode==='manual'?games.filter(g=>chosenGames.has(String(g.id))):shuffleTicket(games).sort((a,b)=>Number(previousTicket.has(String(a.id)))-Number(previousTicket.has(String(b.id))));
  const token=++ticketToken,alive=()=>ticketToken===token&&source==='ESPN';ticketBusy=true;resetTicketOutput();$('ticketRun').textContent='Pausar geração';panelState('ticketProgress','Preparando históricos…');let complete=0,failed=0;
  for(const g of candidates){
   if(!alive())return;if(ticketMode==='auto'&&complete>=num)break;
   const update=(data,status)=>{if(alive())panelState('ticketProgress','Jogos '+complete+'/'+num+' · '+matchName(g)+' · '+status)};
   try{
    const data=await getPanelData(g,[...markets].some(playerMarket),alive,update);if(!alive())return;failed+=data.teamFailures+([...markets].some(playerMarket)?data.playerFailures:0);
-   const rows=customRank(g,data,sample),legs=RankCore.selectLegs(rows,[...markets],needed);
+   const rows=customRank(g,data,sample),prior=previousTicket.get(String(g.id))||new Set();
+   const eligible=rows.filter(r=>markets.has(r.metric));
+   const fresh=shuffleTicket(eligible.filter(r=>!prior.has(r.key)));
+   const repeated=shuffleTicket(eligible.filter(r=>prior.has(r.key)));
+   const legs=RankCore.selectLegs([...fresh,...repeated],[...markets],needed);
    if(ticketMode==='manual'||legs.length>=needed){ticketGroups.push({game:g,legs,needed});if(legs.length>=needed)complete++;renderTicket()}
    else if(legs.length)failed++;
   }catch(e){if(!alive())return;failed++;if(ticketMode==='manual'){ticketGroups.push({game:g,legs:[],needed});renderTicket()}}
  }
  if(!alive())return;ticketBusy=false;$('ticketRun').textContent='Gerar bilhete';
  const count=ticketGroups.reduce((n,g)=>n+g.legs.length,0);
+ if(count)previousTicket=new Map(ticketGroups.map(g=>[String(g.game.id),new Set(g.legs.map(r=>r.key))]));
  panelState('ticketProgress',count===num*needed?'Bilhete criado: '+num+(num===1?' jogo e ':' jogos e ')+count+(count===1?' linha':' linhas')+(failed?' · algumas consultas indisponíveis.':'.'):'Disponíveis: '+count+' de '+(num*needed)+' linhas. Experimente mais mercados ou menos linhas por jogo.','done');renderTicket();
 }
 $('picksMarket').innerHTML+='<optgroup label="Indicadores">'+panelMarkets.map(([id,label])=>'<option value="'+esc(id)+'">'+esc(label)+'</option>').join('')+'</optgroup>';
 $('ticketMarkets').innerHTML=panelMarkets.map(([id,label])=>'<label class="market-chip"><input type="checkbox" value="'+esc(id)+'" '+(['points','totReb','assists'].includes(id)?'checked':'')+'>'+esc(label)+'</label>').join('');
 setOptions('ticketLines',Array.from({length:10},(_,i)=>[i+1,(i+1)+' '+(i===0?'linha':'linhas')]));$('ticketLines').value='2';
 $('ticketMarkets').onchange=()=>{updateTarget();if(ticketBusy)stopTicket()};$('ticketGames').onchange=$('ticketLines').onchange=$('ticketSample').onchange=()=>{updateTarget();if(ticketBusy)stopTicket()};
-$('ticketMode').onclick=e=>{const b=e.target.closest('[data-ticketmode]');if(!b)return;if(ticketBusy)stopTicket();ticketMode=b.dataset.ticketmode;document.querySelectorAll('[data-ticketmode]').forEach(x=>x.classList.toggle('active',x===b));$('ticketGameChoices').hidden=ticketMode!=='manual';$('ticketModeNote').textContent=ticketMode==='manual'?'Marque exatamente a quantidade de partidas escolhida.':'Usa os primeiros jogos agendados com histórico suficiente, na ordem da agenda.';updateTarget()};
+$('ticketMode').onclick=e=>{const b=e.target.closest('[data-ticketmode]');if(!b)return;if(ticketBusy)stopTicket();ticketMode=b.dataset.ticketmode;document.querySelectorAll('[data-ticketmode]').forEach(x=>x.classList.toggle('active',x===b));$('ticketGameChoices').hidden=ticketMode!=='manual';$('ticketModeNote').textContent=ticketMode==='manual'?'Marque exatamente a quantidade de partidas escolhida.':'Alterna as partidas disponíveis a cada geração, respeitando os mercados escolhidos.';updateTarget()};
 $('ticketGameChoices').onchange=e=>{if(e.target.checked)chosenGames.add(e.target.value);else chosenGames.delete(e.target.value);if(ticketBusy)stopTicket();updateTarget()};
 $('picksRun').onclick=runPicks;$('ticketRun').onclick=runTicket;$('picksMore').onclick=()=>{picksExpanded=!picksExpanded;renderPicks()};
 for(const id of ['picksMarket','picksSample','picksGame'])$(id).onchange=()=>{if(picksBusy)stopPicks();runPicks()};
