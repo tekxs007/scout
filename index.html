@@ -183,7 +183,7 @@ main{padding:12px 12px 20px}
 @media(max-width:780px){aside .navlinks{grid-template-columns:repeat(6,minmax(0,1fr))}.navlinks button{font-size:10px;padding:4px 0}}
 </style><style id="box-cartoes">main>footer{display:none}.bx-card{flex:none;min-width:136px;display:grid;gap:6px;text-align:left;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;cursor:pointer}.bx-card.on{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}.bx-card small{color:var(--muted)}.bx-card span{display:flex;align-items:center;gap:8px}.bx-card b{margin-left:auto}.bx-card .team-logo-badge{width:22px;height:22px}</style></head><body>
 <div class="mobile-overlay" id="mobileOverlay"></div>
-<aside id="sidebar"><div class="brand"><div class="brandmark">S</div><strong>Scout<span>IQ</span></strong></div><div class="eyebrow navtitle">Painel</div><nav class="navlinks"><button data-view="real" class="active"><span class="navicon">◈</span>Jogos do dia</button><button data-view="lineups"><span class="navicon">✚</span>Times prováveis</button><button data-view="picks"><span class="navicon">↗</span>Linhas frequentes</button><button data-view="ticket"><span class="navicon">▤</span>Criador de bilhete</button><button data-view="box"><span class="navicon">▦</span>Box Score</button><button data-view="mine"><span class="navicon">★</span>Meu bilhete <span id="mineCount"></span></button></nav><div class="side-bottom"><div class="side-footer">ScoutIQ · NBA</div></div></aside>
+<aside id="sidebar"><div class="brand"><div class="brandmark">S</div><strong>Scout<span>IQ</span></strong></div><div class="eyebrow navtitle">Painel</div><nav class="navlinks"><button data-view="real" aria-label="Jogos do dia" class="active"><span class="navicon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span><span class="nav-full">Jogos do dia</span><span class="nav-short">Jogos</span></button><button data-view="lineups" aria-label="Times prováveis"><span class="navicon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14c2 1 3 3 3 6"/></svg></span><span class="nav-full">Times prováveis</span><span class="nav-short">Times</span></button><button data-view="picks" aria-label="Linhas frequentes"><span class="navicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><span class="nav-full">Linhas frequentes</span><span class="nav-short">Linhas</span></button><button data-view="ticket" aria-label="Criador de bilhete"><span class="navicon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><span class="nav-full">Criador de bilhete</span><span class="nav-short">Criar</span></button><button data-view="box" aria-label="Box Score"><span class="navicon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 10v10"/></svg></span><span class="nav-full">Box Score</span><span class="nav-short">Box Score</span></button><button data-view="mine" aria-label="Meu bilhete"><span class="navicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6"/></svg></span><span class="nav-full">Meu bilhete</span><span class="nav-short">Bilhete</span> <span id="mineCount"></span></button></nav><div class="side-bottom"><div class="side-footer">ScoutIQ · NBA</div></div></aside>
 <div class="main"><header class="topbar"><button class="menu" id="menu" aria-label="Abrir menu">☰</button><div class="crumb">ScoutIQ <span> / </span><b id="crumb">Jogos do dia</b></div><div class="top-actions"><span class="date-tag">NBA</span><span class="demo-pill" id="topMode">AGUARDANDO DADOS</span></div></header><main><div class="heading"><div><h1 id="title">Jogos do dia</h1><p id="subtitle">Agenda da NBA, estatísticas e linhas por partida.</p></div></div><label class="prev-toggle"><input type="checkbox" id="usePrev"> Completar histórico com a temporada anterior</label><section id="real">
 <div class="real-wrap">
   <div class="real-card sourcebar" id="sourceBar" hidden><div class="real-toolbar"><div><h2 style="margin-bottom:4px">Conexão de dados</h2><p id="sourceInfo">Dados temporariamente indisponíveis</p></div><div class="segments" id="sourceSelector"><button id="useESPN" class="active">Tentar novamente</button></div></div></div>
@@ -273,6 +273,27 @@ main{padding:12px 12px 20px}
 </section>
 <footer>ScoutIQ — Análises NBA para fins informativos.</footer><section id="box" hidden><div class="bx-bar"><input type="date" id="bxDate" class="btn" aria-label="Data"><div id="bxGames" class="bx-games"></div></div><div id="bxBody"></div></section>
 <section id="mine" hidden><div class="real-card"><div id="mineList"></div><div class="xp-chips"><button id="mineCheck" class="btn" type="button">Conferir resultados</button><button id="mineCopy" class="btn" type="button">Copiar</button><button id="mineClear" class="btn" type="button">Limpar tudo</button></div><p id="mineMsg" role="status" class="extra"></p></div></section><div id="savedBox" class="real-card" hidden><h2>Último bilhete salvo</h2><div id="savedList"></div><button id="savedCheck" class="btn" type="button">Conferir resultados</button></div><p class="footer">Frequência histórica não é probabilidade de resultado. Apostas são para maiores de 18 anos; aposte com responsabilidade.</p></main></div>
+<style>.lu-five li[data-player],.lu-time,.lu-code{cursor:pointer}.lu-five li[data-player]{min-height:36px;align-items:center!important}.lu-five li[data-player]::after{content:'›';margin-left:auto;color:var(--muted)}.lu-all{display:block;width:calc(100% - 24px);margin:12px}
+#luDialog{width:min(1000px,100%);height:100%;max-height:100%;max-width:100%;border:0;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px));background:var(--panel);color:var(--text)}#luDialog::backdrop{background:#000a}.lu-bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top,0px)) 0 8px;background:var(--panel)}</style>
+<style>.navicon{display:grid;place-items:center;height:22px}.navicon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.nav-short{display:none}
+@media(max-width:780px){.nav-full{display:none}.nav-short{display:block;white-space:nowrap}
+aside#sidebar{padding-left:4px;padding-right:4px}
+aside .navlinks{align-items:stretch}
+aside .navlinks button{min-width:0;height:56px;min-height:56px;align-self:center;gap:4px;padding:0;font-size:11px;line-height:14px;border-radius:10px}
+aside .navlinks button.active{box-shadow:none}
+#mineCount{top:2px}}
+@media(max-width:360px){aside .navlinks button{font-size:10px}}</style>
+<style>#bxBody h3{margin:22px 0 10px;font-size:16px}
+.bx-hero,.bx-cmp{max-width:860px;margin:16px auto;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.bx-hero{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:20px 12px;text-align:center}
+.bx-team{display:grid;justify-items:center;gap:6px;min-width:0}.bx-team .team-logo-badge{width:52px;height:52px}.bx-team small,.bx-mid small{display:block;color:var(--muted);font-size:12px}.bx-mid strong{font-size:28px;font-variant-numeric:tabular-nums}
+.bx-cmp{padding:4px 20px 14px}.bx-cmp h3{text-align:center}
+.bx-row{display:grid;grid-template-columns:1fr minmax(120px,auto) 1fr;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}.bx-row>span{text-align:center;color:var(--muted);font-size:13px}
+.bx-abbr>:first-child,.bx-row>.bx-val:first-child{text-align:right}
+.bx-val b{font-weight:500}.bx-val.win b{font-weight:800;color:var(--green)}.bx-val i{display:block;height:4px;margin-top:5px;border-radius:2px;background:var(--line)}.bx-val.win i{background:var(--green)}.bx-val:first-child i{margin-left:auto}
+.bx-note{margin:10px 0 0;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:520px){.bx-cmp{padding:4px 12px 12px}.bx-row{grid-template-columns:1fr 112px 1fr;gap:8px}.bx-mid strong{font-size:22px}}</style>
+<dialog id="luDialog" aria-labelledby="luTitle"><div class="lu-bar"><strong id="luTitle"></strong><button type="button" class="btn" id="luClose">✕ Fechar</button></div><p id="luStatus" role="status"></p><div id="luLines"></div></dialog>
 <script>
 const navNames={real:'Jogos do dia',lineups:'Times prováveis',picks:'Linhas frequentes',ticket:'Criador de bilhete',mine:'Meu bilhete',box:'Box Score'};
 const navSub={real:'Agenda da NBA, estatísticas e linhas por partida.',lineups:'Prováveis titulares e boletim médico dos jogos do dia.',picks:'Compare as maiores frequências históricas da rodada.',ticket:'Selecione os mercados e monte uma lista personalizada de linhas.',mine:'As linhas que você escolheu.',box:'Estatísticas completas de cada jogo.'};
@@ -896,7 +917,7 @@ async function lineupTeam(game,team,injuries,force){
  const squad=roster.status==='fulfilled'?roster.value:[],list=(injuries||[]).filter(i=>String(i.teamId)===String(team.id));
  const five=probableFive(boxes,team.id,squad,list);
  const slots=five.length?lineupSlots(five):[];
- const starters=slots.length?slots.map(([slot,p])=>{const hurt=list.find(i=>plainName(i.player)===plainName(p.name));return '<li title="'+esc(p.name+(p.starts===undefined?'':' · titular em '+p.starts+' de '+boxes.length))+'"><b>'+esc(slot)+'</b><span>'+esc(shortName(p.name))+'</span>'+(hurt?'<em class="doubt">'+esc(statusName(hurt.status))+'</em>':'')+'</li>'}).join(''):'<li>Sem dados para estimar.</li>';
+ const starters=slots.length?slots.map(([slot,p])=>{const hurt=list.find(i=>plainName(i.player)===plainName(p.name));return '<li data-player="'+esc(p.id)+'" role="button" tabindex="0" title="'+esc(p.name+(p.starts===undefined?'':' · titular em '+p.starts+' de '+boxes.length))+'"><b>'+esc(slot)+'</b><span>'+esc(shortName(p.name))+'</span>'+(hurt?'<em class="doubt">'+esc(statusName(hurt.status))+'</em>':'')+'</li>'}).join(''):'<li>Sem dados para estimar.</li>';
  const out=injuries===null?'<li>Boletim indisponível.</li>':list.length?list.map(i=>{const pos=squad.find(p=>sameAthlete(i,p))?.position||'–',status=statusName(i.status);return '<li class="'+(status==='Fora'?'is-out':'is-doubt')+'"><b>'+esc(pos)+'</b><span>'+esc(shortName(i.player))+' <em>'+esc(status)+'</em>'+(i.injury?'<small>'+esc(i.injury)+'</small>':'')+'</span></li>'}).join(''):'<li>Nenhum desfalque listado.</li>';
  return {
   head:'<div class="lu-code">'+badge(team)+'<strong>'+esc(teamCode(team))+'</strong></div>',
@@ -918,10 +939,42 @@ async function renderLineups(force=false,quiet=false){
   const teams=await Promise.all([game.teams.visitors,game.teams.home].map(t=>lineupTeam(game,t,injuries,force)));
   if(token!==lineupsToken)return;
   const target=[...box.querySelectorAll('[data-lineup]')].find(x=>x.dataset.lineup===String(game.id));
-  if(target)target.innerHTML='<div class="lu-time">'+esc(hour(getDate(game)))+' · horário de Brasília</div><div class="lu-cols">'+['head','name','status','five','out'].map(k=>teams.map(t=>t[k]).join('')).join('')+'</div>';
+  if(target)target.innerHTML='<div class="lu-time">'+esc(hour(getDate(game)))+' · horário de Brasília</div><div class="lu-cols">'+['head','name','status','five','out'].map(k=>teams.map(t=>t[k]).join('')).join('')+'</div><button type="button" class="btn lu-all">Ver todas as linhas do jogo</button>';
  }
 }
 $('lineupsRefresh').onclick=()=>renderLineups(true);
+// Times prováveis: abre as linhas de um jogador ou do jogo inteiro
+let luToken=0;
+async function openLines(game,person,name){
+  const dlg=$('luDialog'),token=++luToken,alive=()=>token===luToken&&dlg.open&&source==='ESPN';
+  delete xp.luLines;let touched=false;
+  $('luTitle').textContent=(person?name+' · ':'')+matchName(game);
+  $('luLines').innerHTML='';$('luStatus').textContent='Carregando histórico…';
+  $('luLines').onclick=()=>touched=true;
+  if(!dlg.open)dlg.showModal();
+  const draw=(data,status,done)=>{
+    if(!alive())return;
+    let rows=RankCore.build(game,data,20).map(r=>applyCustomLine(game,r));
+    rows=person?rows.filter(r=>r.type==='player'&&String(r.person)===person):preferCustomRows(rows,r=>r,()=>String(game.id));
+    const items=rows.map(row=>({game,row})).sort(compareRows);
+    $('luStatus').textContent=done?(items.length?items.length+' linhas · frequência histórica, não previsão.':'Sem histórico suficiente para montar linhas.'):status;
+    if(!items.length)return;
+    if(!touched&&xp.luLines)xp.luLines.sel=null;
+    explorer('luLines',items);
+  };
+  try{const data=await getPanelData(game,true,alive,(d,t)=>draw(d,t));draw(data,'',true)}
+  catch(e){if(alive())$('luStatus').textContent='Não foi possível carregar. Feche e tente de novo.'}
+}
+function lineupOpen(e){
+  const card=e.target.closest?.('[data-lineup]');if(!card)return;
+  const game=seasonGames.find(g=>String(g.id)===card.dataset.lineup);if(!game)return;
+  const p=e.target.closest('[data-player]');
+  if(p)openLines(game,p.dataset.player,p.querySelector('span').textContent);
+  else if(e.target.closest('.lu-all,.lu-time,.lu-code'))openLines(game);
+}
+$('lineupsList').addEventListener('click',lineupOpen);
+$('lineupsList').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.player){e.preventDefault();lineupOpen(e)}});
+$('luClose').onclick=()=>$('luDialog').close();
 setInterval(()=>{if(visiblePanel()==='lineups'&&!document.hidden)renderLineups(false,true)},5*60*1000);
 function syncPanels(){
  if(visiblePanel()==='lineups'){const key=source+'|'+connected+'|'+loadedDate;if($('lineups').dataset.key!==key){$('lineups').dataset.key=key;renderLineups()}}
@@ -1155,10 +1208,23 @@ async function show(){
  try{const j=await summary(id);if(t!==token)return;
   const c=j.header.competitions[0],q=Math.max(4,...c.competitors.map(x=>x.linescores?.length||0));
   const g=games.find(x=>String(x.id)===id),pre=c.status?.type?.state==='pre';
-  let h=pre?'<h3>O jogo ainda não começou'+(g?' · '+esc(hour(getDate(g)))+' (Brasília)':'')+'</h3><p>Os pontos e as estatísticas dos jogadores aparecem aqui quando a bola subir.</p>':'<h3>'+esc(g?statusLabel(g):'')+'</h3>'+table(['Time',...Array.from({length:q},(_,i)=>i<4?'Q'+(i+1):'PR'+(i-3)),'Total'],c.competitors.slice().reverse().map(x=>[x.team.displayName,...Array.from({length:q},(_,i)=>x.linescores?.[i]?.displayValue),x.score]));
+   const team=i=>g?.teams?.[i?'home':'visitors'],side=i=>c.competitors.find(x=>x.homeAway===(i?'home':'away'));
+   const who=i=>'<div class="bx-team">'+(team(i)?badge(team(i)):'')+'<b>'+esc(side(i)?.team?.displayName||'')+'</b><small>'+(i?'Casa':'Fora')+'</small></div>';
+   const mid=pre?'<strong>'+esc(g?hour(getDate(g)):'–')+'</strong><small>Brasília · não começou</small>':'<strong>'+esc((side(0)?.score??'–')+' : '+(side(1)?.score??'–'))+'</strong><small>'+esc(g?statusLabel(g):'')+'</small>';
+   let h='<div class="bx-hero">'+who(0)+'<div class="bx-mid">'+mid+'</div>'+who(1)+'</div>';
+   if(!pre)h+=table(['Time',...Array.from({length:q},(_,i)=>i<4?'Q'+(i+1):'PR'+(i-3)),'Total'],c.competitors.slice().reverse().map(x=>[x.team.displayName,...Array.from({length:q},(_,i)=>x.linescores?.[i]?.displayValue),x.score]));
   const p=players(j);
   const ts=j.boxscore?.teams||[];
-  if(ts.length===2&&ts[0].statistics?.length)h+='<h3>'+(pre?'Médias na temporada':'Estatísticas dos times')+'</h3>'+table(['Estatística',...ts.map(t=>t.team?.abbreviation||'')],ts[0].statistics.map(x=>[PT[x.label]||x.label||x.name,...ts.map(t=>String(t.statistics.find(y=>y.name===x.name)?.displayValue??'—').replace(/^W(\d+)$/,'$1 vitória(s)').replace(/^L(\d+)$/,'$1 derrota(s)'))]));
+   if(ts.length===2&&ts[0].statistics?.length){
+    const num=v=>{let m;if(m=v.match(/^([WL])(\d+)$/))return m[1]==='W'?+m[2]:-m[2];if(m=v.match(/^(\d+)-\d+$/))return /Ten/.test(v)?null:+m[1];return /^-?\d+(\.\d+)?$/.test(v)?+v:null};
+    const show=v=>v.replace(/^([WL])(\d+)$/,(_,t,n)=>n+' '+(t==='W'?'vitória':'derrota')+(n>1?'s':''));
+    h+='<div class="bx-cmp"><h3>'+(pre?'Médias na temporada':'Estatísticas dos times')+'</h3><div class="bx-row bx-abbr"><b>'+esc(ts[0].team?.abbreviation||'')+'</b><span></span><b>'+esc(ts[1].team?.abbreviation||'')+'</b></div>'+ts[0].statistics.map(x=>{
+     const raw=ts.map(t=>String(t.statistics.find(y=>y.name===x.name)?.displayValue??'—')),last=x.label==='Last Ten Games';
+     const n=raw.map(v=>last?(parseInt(v,10)>=0?parseInt(v,10):null):num(v)),ok=n[0]!==null&&n[1]!==null&&x.label!=='Lead Changes';
+     const low=/Against|Turnovers|Fouls|Conceded/i.test(x.label||''),win=i=>ok&&n[i]!==n[1-i]&&(n[i]<n[1-i])===low;
+     const max=ok?Math.max(Math.abs(n[0]),Math.abs(n[1]))||1:1,cell=i=>'<div class="bx-val'+(win(i)?' win':'')+'"><b>'+esc(show(raw[i]))+'</b><i style="width:'+(ok?Math.max(0,n[i])/max*100:0)+'%"></i></div>';
+     return '<div class="bx-row">'+cell(0)+'<span>'+esc(PT[x.label]||x.label||x.name)+'</span>'+cell(1)+'</div>'}).join('')+'<p class="bx-note">Em destaque, o melhor número de cada linha.</p></div>';
+   }
   h+=p.length?p.map(t=>'<h3>'+esc(t.team)+'</h3>'+table(['Jogador',...COLS.map(k=>NOMES[k]||k)],t.list.filter(a=>!a.dnp).map(a=>[a.name,...COLS.map(a.get)]))).join(''):(pre?'':'<p>As estatísticas dos jogadores ainda não chegaram.</p>');
   $('bxBody').innerHTML=h;
  }catch{if(t===token)$('bxBody').innerHTML='<p>Não consegui carregar este jogo. Tente de novo.</p>'}
