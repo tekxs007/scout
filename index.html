@@ -172,9 +172,18 @@ main{padding:12px 12px 20px}
 .lu-out{padding:0 12px 12px}.lu-out h4{margin:10px 0 4px;font-size:12px;font-weight:500;text-transform:uppercase;color:var(--muted)}
 .lu-out li{border-left:4px solid transparent;padding-left:8px;margin-bottom:4px}.lu-out li.is-out{border-color:var(--red)}.lu-out li.is-doubt{border-color:var(--orange)}
 .lu-card em{font-style:normal;font-size:11px;font-weight:700;color:var(--red)}.lu-card .doubt,.lu-card .is-doubt em{color:var(--orange)}.lu-out small{display:block;color:var(--muted);font-size:11px}
-</style></head><body>
+</style><style id="box-score">
+.bx-bar{display:grid;gap:10px;margin-bottom:12px}.bx-bar input{justify-self:start}
+.bx-games{display:flex;gap:8px;overflow-x:auto}.bx-games .btn{flex:none}
+.bx-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+.bx-wrap table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+.bx-wrap th,.bx-wrap td{padding:8px 9px;text-align:center;border-bottom:1px solid var(--line)}
+.bx-wrap th{color:var(--muted);font-size:11px}
+.bx-wrap tr>:first-child{position:sticky;left:0;background:var(--panel);text-align:left}
+@media(max-width:780px){aside .navlinks{grid-template-columns:repeat(6,minmax(0,1fr))}.navlinks button{font-size:10px;padding:4px 0}}
+</style><style id="box-cartoes">main>footer{display:none}.bx-card{flex:none;min-width:136px;display:grid;gap:6px;text-align:left;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;cursor:pointer}.bx-card.on{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}.bx-card small{color:var(--muted)}.bx-card span{display:flex;align-items:center;gap:8px}.bx-card b{margin-left:auto}.bx-card .team-logo-badge{width:22px;height:22px}</style></head><body>
 <div class="mobile-overlay" id="mobileOverlay"></div>
-<aside id="sidebar"><div class="brand"><div class="brandmark">S</div><strong>Scout<span>IQ</span></strong></div><div class="eyebrow navtitle">Painel</div><nav class="navlinks"><button data-view="real" class="active"><span class="navicon">◈</span>Jogos do dia</button><button data-view="lineups"><span class="navicon">✚</span>Times prováveis</button><button data-view="picks"><span class="navicon">↗</span>Linhas frequentes</button><button data-view="ticket"><span class="navicon">▤</span>Criador de bilhete</button><button data-view="mine"><span class="navicon">★</span>Meu bilhete <span id="mineCount"></span></button></nav><div class="side-bottom"><div class="side-footer">ScoutIQ · NBA</div></div></aside>
+<aside id="sidebar"><div class="brand"><div class="brandmark">S</div><strong>Scout<span>IQ</span></strong></div><div class="eyebrow navtitle">Painel</div><nav class="navlinks"><button data-view="real" class="active"><span class="navicon">◈</span>Jogos do dia</button><button data-view="lineups"><span class="navicon">✚</span>Times prováveis</button><button data-view="picks"><span class="navicon">↗</span>Linhas frequentes</button><button data-view="ticket"><span class="navicon">▤</span>Criador de bilhete</button><button data-view="box"><span class="navicon">▦</span>Box Score</button><button data-view="mine"><span class="navicon">★</span>Meu bilhete <span id="mineCount"></span></button></nav><div class="side-bottom"><div class="side-footer">ScoutIQ · NBA</div></div></aside>
 <div class="main"><header class="topbar"><button class="menu" id="menu" aria-label="Abrir menu">☰</button><div class="crumb">ScoutIQ <span> / </span><b id="crumb">Jogos do dia</b></div><div class="top-actions"><span class="date-tag">NBA</span><span class="demo-pill" id="topMode">AGUARDANDO DADOS</span></div></header><main><div class="heading"><div><h1 id="title">Jogos do dia</h1><p id="subtitle">Agenda da NBA, estatísticas e linhas por partida.</p></div></div><label class="prev-toggle"><input type="checkbox" id="usePrev"> Completar histórico com a temporada anterior</label><section id="real">
 <div class="real-wrap">
   <div class="real-card sourcebar" id="sourceBar" hidden><div class="real-toolbar"><div><h2 style="margin-bottom:4px">Conexão de dados</h2><p id="sourceInfo">Dados temporariamente indisponíveis</p></div><div class="segments" id="sourceSelector"><button id="useESPN" class="active">Tentar novamente</button></div></div></div>
@@ -183,7 +192,7 @@ main{padding:12px 12px 20px}
   <div id="livePanel" class="real-wrap" hidden>
     <div class="real-card">
       <div class="real-toolbar"><div><h2 style="margin-bottom:3px">Agenda da NBA</h2><p id="seasonInfo">Temporada</p></div><div class="date-controls"><button id="previousDay" class="btn" aria-label="Dia anterior">‹</button><input id="gameDate" type="date" class="btn" aria-label="Data dos jogos"><button id="nextDay" class="btn" aria-label="Dia seguinte">›</button><button id="todayBtn" class="btn">Hoje</button></div></div>
-      <div class="real-toolbar" style="margin-top:14px"><div class="real-flex"><label class="auto-label"><input id="autoRefresh" type="checkbox" checked>Atualizar a cada 15 min (página aberta)</label><span id="quota" class="real-muted"></span></div><div class="real-flex"><button id="refreshGames" class="btn">↻ Atualizar</button></div></div>
+      <div class="real-toolbar" style="margin-top:14px"><div class="real-flex"><label class="auto-label"><input id="autoRefresh" type="checkbox" checked>Atualizar placares automaticamente</label><span id="quota" class="real-muted"></span></div><div class="real-flex"><button id="refreshGames" class="btn">↻ Atualizar</button></div></div>
       <div id="lastUpdate" class="real-status"></div>
     </div>
     <div id="realGames" class="game-grid"></div>
@@ -262,10 +271,11 @@ main{padding:12px 12px 20px}
   </div>
   </div>
 </section>
-<footer>ScoutIQ — Análises NBA para fins informativos.</footer><section id="mine" hidden><div class="real-card"><div id="mineList"></div><div class="xp-chips"><button id="mineCheck" class="btn" type="button">Conferir resultados</button><button id="mineCopy" class="btn" type="button">Copiar</button><button id="mineClear" class="btn" type="button">Limpar tudo</button></div><p id="mineMsg" role="status" class="extra"></p></div></section><div id="savedBox" class="real-card" hidden><h2>Último bilhete salvo</h2><div id="savedList"></div><button id="savedCheck" class="btn" type="button">Conferir resultados</button></div><p class="footer">Frequência histórica não é probabilidade de resultado. Apostas são para maiores de 18 anos; aposte com responsabilidade.</p></main></div>
+<footer>ScoutIQ — Análises NBA para fins informativos.</footer><section id="box" hidden><div class="bx-bar"><input type="date" id="bxDate" class="btn" aria-label="Data"><div id="bxGames" class="bx-games"></div></div><div id="bxBody"></div></section>
+<section id="mine" hidden><div class="real-card"><div id="mineList"></div><div class="xp-chips"><button id="mineCheck" class="btn" type="button">Conferir resultados</button><button id="mineCopy" class="btn" type="button">Copiar</button><button id="mineClear" class="btn" type="button">Limpar tudo</button></div><p id="mineMsg" role="status" class="extra"></p></div></section><div id="savedBox" class="real-card" hidden><h2>Último bilhete salvo</h2><div id="savedList"></div><button id="savedCheck" class="btn" type="button">Conferir resultados</button></div><p class="footer">Frequência histórica não é probabilidade de resultado. Apostas são para maiores de 18 anos; aposte com responsabilidade.</p></main></div>
 <script>
-const navNames={real:'Jogos do dia',lineups:'Times prováveis',picks:'Linhas frequentes',ticket:'Criador de bilhete',mine:'Meu bilhete'};
-const navSub={real:'Agenda da NBA, estatísticas e linhas por partida.',lineups:'Prováveis titulares e boletim médico dos jogos do dia.',picks:'Compare as maiores frequências históricas da rodada.',ticket:'Selecione os mercados e monte uma lista personalizada de linhas.',mine:'As linhas que você escolheu.'};
+const navNames={real:'Jogos do dia',lineups:'Times prováveis',picks:'Linhas frequentes',ticket:'Criador de bilhete',mine:'Meu bilhete',box:'Box Score'};
+const navSub={real:'Agenda da NBA, estatísticas e linhas por partida.',lineups:'Prováveis titulares e boletim médico dos jogos do dia.',picks:'Compare as maiores frequências históricas da rodada.',ticket:'Selecione os mercados e monte uma lista personalizada de linhas.',mine:'As linhas que você escolheu.',box:'Estatísticas completas de cada jogo.'};
 function changeView(view){if(!navNames[view])return;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));for(const k in navNames)document.getElementById(k).hidden=k!==view;document.getElementById('crumb').textContent=navNames[view];document.getElementById('title').textContent=navNames[view];document.getElementById('subtitle').textContent=navSub[view];document.getElementById('sidebar').classList.remove('open');document.getElementById('mobileOverlay').classList.remove('open');window.dispatchEvent(new CustomEvent('scoutiq-view',{detail:view}));window.scrollTo({top:0,behavior:'instant'})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)changeView(b.dataset.view)});
 document.getElementById('menu').onclick=()=>{document.getElementById('sidebar').classList.toggle('open');document.getElementById('mobileOverlay').classList.toggle('open')};document.getElementById('mobileOverlay').onclick=()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('mobileOverlay').classList.remove('open')};
@@ -450,7 +460,7 @@ async function refresh(force=false){
  catch(e){error('realError',e.message)}
  finally{refreshing=false;$('refreshGames').disabled=false}
 }
-function statusLabel(g){return ({1:'Agendado',2:'Ao vivo',3:'Finalizado',4:'Adiado',5:'Atrasado',6:'Cancelado'})[Number(g?.status?.short)]||g?.status?.long||'Status indisponível'}
+function statusLabel(g){const st=g?.status;if(Number(st?.short)===2&&st.period)return 'Ao vivo · '+(st.period>4?'PR':'Q'+st.period)+(st.clock?' '+st.clock:'');return ({1:'Agendado',2:'Ao vivo',3:'Finalizado',4:'Adiado',5:'Atrasado',6:'Cancelado'})[Number(g?.status?.short)]||g?.status?.long||'Status indisponível'}
 function mediaAvatar(url, fallback, cls='rank-avatar', label='', eager=false){
  const img=rankImage(url);return '<span class="'+cls+' scout-media" aria-hidden="true"><span class="media-fallback">'+esc(fallback)+'</span>'+(img?'<img data-scout-media src="'+esc(img)+'" alt="" '+(eager?'':'loading="lazy" ')+'decoding="async" referrerpolicy="no-referrer">':'')+'</span>';
 }
@@ -1051,15 +1061,15 @@ renderMine();
 $('ticketMin').onchange=()=>{if(ticketBusy)stopTicket();resetTicketOutput()};
 $('ticketFull').onchange=e=>$('ticketResult').classList.toggle('full',e.target.checked);
 useESPN();
-})();
-</script><script>
+;
 (()=>{const m=matchMedia('(max-width:780px)'),q=id=>document.getElementById(id);
 /* mantém o jogo escolhido visível no carrossel */
-const g=q('realGames');new MutationObserver(()=>{const c=g.querySelector('.game-card.selected');if(m.matches&&c)g.scrollLeft=c.offsetLeft-12}).observe(g,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+const g=q('realGames');new MutationObserver(m=>{if(m.every(r=>r.type==='childList'&&r.target!==g))return;const c=g.querySelector('.game-card.selected');if(m.matches&&c)g.scrollLeft=c.offsetLeft-12}).observe(g,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 /* depois de gerar, leva até o bilhete */
 let wait=false;q('ticketRun').addEventListener('click',()=>wait=true);
 const r=q('ticketResult');new MutationObserver(()=>{if(wait&&m.matches&&r.querySelector('.ticket-group')){wait=false;r.closest('.ticket-output').scrollIntoView({behavior:'smooth'})}}).observe(r,{childList:true});})();
-</script><script>
+;
+
 (()=>{let d=null;
 const num=x=>x.toLocaleString('pt-BR');
 function set(u,v){
@@ -1086,7 +1096,8 @@ document.addEventListener('pointerup',end);document.addEventListener('pointercan
 document.addEventListener('keydown',e=>{const u=e.target.closest?.('.xp-chart u');const k={ArrowUp:1,ArrowDown:-1}[e.key];if(!u||!k)return;e.preventDefault();set(u,+u.dataset.line+k)});
 document.addEventListener('focusout',e=>{if(e.target.matches?.('.xp-chart u')&&!d)commit(e.target)});
 })();
-</script><script>
+;
+
 (()=>{const close=()=>document.getElementById('xpPop')?.remove();
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-k="orig"]')){const c=xp[e.target.closest('[data-xp]').dataset.xp].cur;storeLine(c.game.id+'|'+c.row.key,'auto')}
@@ -1098,4 +1109,92 @@ document.addEventListener('click',e=>{
  p.style.top=Math.max(8,Math.min(innerHeight-p.offsetHeight-76,r.top+10))+'px';
 },true);
 addEventListener('scroll',close,true);})();
+;
+
+(()=>{let timer,busy=false,last=0;
+const live=g=>{const s=Number(g.status?.short);return s===2||((s===1||s===5)&&Date.parse(getDate(g))<=Date.now())};
+async function poll(){
+ clearTimeout(timer);
+ if(!busy&&!refreshing&&connected&&source==='ESPN'&&!document.hidden&&$('autoRefresh').checked&&loadedDate){
+  busy=true;const date=loadedDate;
+  try{
+   const fresh=await api('scoreboard',{date},10000,true);last=Date.now();
+   if(date===loadedDate){
+    for(const n of fresh){
+     const g=seasonGames.find(x=>String(x.id)===String(n.id));if(!g)continue;
+     Object.assign(g,{status:n.status,scores:n.scores});
+     const card=$('realGames').querySelector('[data-gameid="'+CSS.escape(String(g.id))+'"]');if(!card)continue;
+     const pill=card.querySelector('.real-status-pill'),label=statusLabel(g);if(pill.textContent!==label)pill.textContent=label;
+     if(![2,3].includes(Number(g.status.short)))continue;
+     card.querySelectorAll('.game-team').forEach((row,i)=>{
+      const p=g.scores[i?'home':'visitors']?.points;if(!validN(p))return;
+      const el=row.querySelector('strong')||row.appendChild(document.createElement('strong'));if(el.textContent!==String(p))el.textContent=p});
+    }
+    $('lastUpdate').textContent='Placares atualizados: '+new Date().toLocaleTimeString('pt-BR');
+   }
+  }catch{$('lastUpdate').textContent='Não consegui atualizar os placares. Tentando de novo…'}
+  busy=false;
+ }
+ clearTimeout(timer);timer=setTimeout(poll,seasonGames.some(live)?20000:120000);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>10000)poll()});
+$('autoRefresh').addEventListener('change',poll);
+timer=setTimeout(poll,8000);
+})();
+;
+
+(()=>{let ev=null,games=[],token=0;const cache={};
+const summary=async id=>{const r=await fetch(ESPN_SITE+'summary?event='+id,{signal:AbortSignal.timeout(18000)});if(!r.ok)throw Error();return r.json()};
+const table=(head,rows)=>'<div class="bx-wrap"><table><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c??'—')+'</td>').join('')+'</tr>').join('')+'</table></div>';
+const PT=Object.fromEntries('Streak=Sequência|Points Against=Pontos sofridos|Last Ten Games=Últimos 10 jogos|Points Per Game=Pontos por jogo|Field Goal %=% de arremessos|Three Point %=% de 3 pontos|Free Throw %=% de lances livres|Rebounds Per Game=Rebotes por jogo|Assists Per Game=Assistências por jogo|Blocks Per Game=Tocos por jogo|Steals Per Game=Roubos por jogo|Team Turnovers Per Game=Erros coletivos por jogo|Total Turnovers Per Game=Erros por jogo|FG=Arremessos|3PT=Bolas de 3|FT=Lances livres|Rebounds=Rebotes|Offensive Rebounds=Rebotes ofensivos|Defensive Rebounds=Rebotes defensivos|Assists=Assistências|Steals=Roubos de bola|Blocks=Tocos|Turnovers=Erros|Team Turnovers=Erros coletivos|Total Turnovers=Total de erros|Technical Fouls=Faltas técnicas|Total Technical Fouls=Total de faltas técnicas|Flagrant Fouls=Faltas flagrantes|Turnover Points=Pontos após erros|Points Conceded Off Turnovers=Pontos cedidos após erros|Fast Break Points=Pontos de contra-ataque|Points in Paint=Pontos no garrafão|Fouls=Faltas|Largest Lead=Maior vantagem|Lead Changes=Trocas de liderança|Lead Percentage=% do tempo na frente'.split('|').map(x=>x.split('=')));
+const NOMES={STL:'ROU',BLK:'TOCO',TO:'ERR',FG:'ARR',FT:'LL'};
+const COLS=['MIN','PTS','REB','AST','STL','BLK','TO','FG','3PT','FT','+/-'];
+function players(j){return (j.boxscore?.players||[]).map(t=>{const st=t.statistics?.[0]||{},n=st.labels||st.names||[];return {team:t.team?.displayName||'',list:(st.athletes||[]).map(a=>({id:String(a.athlete?.id),name:(a.starter?'• ':'')+(a.athlete?.displayName||''),dnp:a.didNotPlay||!a.stats?.length,get:k=>a.stats?.[n.indexOf(k)]}))}})}
+async function show(){
+ const t=++token,id=ev;if(!id)return;
+ try{const j=await summary(id);if(t!==token)return;
+  const c=j.header.competitions[0],q=Math.max(4,...c.competitors.map(x=>x.linescores?.length||0));
+  const g=games.find(x=>String(x.id)===id),pre=c.status?.type?.state==='pre';
+  let h=pre?'<h3>O jogo ainda não começou'+(g?' · '+esc(hour(getDate(g)))+' (Brasília)':'')+'</h3><p>Os pontos e as estatísticas dos jogadores aparecem aqui quando a bola subir.</p>':'<h3>'+esc(g?statusLabel(g):'')+'</h3>'+table(['Time',...Array.from({length:q},(_,i)=>i<4?'Q'+(i+1):'PR'+(i-3)),'Total'],c.competitors.slice().reverse().map(x=>[x.team.displayName,...Array.from({length:q},(_,i)=>x.linescores?.[i]?.displayValue),x.score]));
+  const p=players(j);
+  const ts=j.boxscore?.teams||[];
+  if(ts.length===2&&ts[0].statistics?.length)h+='<h3>'+(pre?'Médias na temporada':'Estatísticas dos times')+'</h3>'+table(['Estatística',...ts.map(t=>t.team?.abbreviation||'')],ts[0].statistics.map(x=>[PT[x.label]||x.label||x.name,...ts.map(t=>String(t.statistics.find(y=>y.name===x.name)?.displayValue??'—').replace(/^W(\d+)$/,'$1 vitória(s)').replace(/^L(\d+)$/,'$1 derrota(s)'))]));
+  h+=p.length?p.map(t=>'<h3>'+esc(t.team)+'</h3>'+table(['Jogador',...COLS.map(k=>NOMES[k]||k)],t.list.filter(a=>!a.dnp).map(a=>[a.name,...COLS.map(a.get)]))).join(''):(pre?'':'<p>As estatísticas dos jogadores ainda não chegaram.</p>');
+  $('bxBody').innerHTML=h;
+ }catch{if(t===token)$('bxBody').innerHTML='<p>Não consegui carregar este jogo. Tente de novo.</p>'}
+}
+function chips(){$('bxGames').innerHTML=games.map(g=>'<button type="button" class="bx-card'+(String(g.id)===ev?' on':'')+'" data-bx="'+esc(g.id)+'"><small>'+esc(Number(g.status.short)===1?hour(getDate(g)):statusLabel(g))+'</small>'+['visitors','home'].map(k=>'<span>'+badge(g.teams[k])+esc(teamCode(g.teams[k]))+'<b>'+esc(Number(g.status.short)===1?'':g.scores[k].points??'')+'</b></span>').join('')+'</button>').join('')}
+async function list(){
+ const date=$('bxDate').value;if(!date)return;
+ try{games=await api('scoreboard',{date},15000)}catch{games=[]}
+ if(date!==$('bxDate').value)return;
+ if(!games.some(g=>String(g.id)===ev)){ev=games[0]?String(games[0].id):null;$('bxBody').innerHTML=ev?'<p>Carregando…</p>':'<p>Nenhum jogo nesta data.</p>'}
+ chips();show();
+}
+$('bxDate').onchange=list;
+$('bxGames').onclick=e=>{const b=e.target.closest('[data-bx]');if(b){ev=b.dataset.bx;chips();$('bxBody').innerHTML='<p>Carregando…</p>';show()}};
+/* bilhete: parcial ao vivo e resultado final */
+async function mineLive(){
+ const t=mine(),sums={},out=[];
+ for(const l of t.legs){if(l.done)continue;try{
+  const g=(await api('scoreboard',{date:l.date},15000)).find(x=>String(x.id)===l.game),st=Number(g?.status?.short);if(st!==2&&st!==3)continue;
+  let x=null;
+  if(l.type==='player'){const j=sums[l.game]??=await summary(l.game),a=players(j).flatMap(t=>t.list).find(a=>a.id===String(l.person));
+   if(a&&!a.dnp){const n=k=>parseInt(a.get(k),10);x=RankCore.val({points:n('PTS'),totReb:n('REB'),assists:n('AST'),tpm:n('3PT'),steals:n('STL'),blocks:n('BLK'),turnovers:n('TO')},l.metric)}}
+  else{const h=g.scores.home.points,a=g.scores.visitors.points;x=l.type==='game'?h+a:String(g.teams.home.id)===l.team?h:a}
+  if(x==null)continue;
+  out.push([l,st===3?x+' '+won(x,l.line,l.side):'ao vivo: '+x+' de '+String(l.line).replace('.',',')+' · Q'+g.status.period,st===3]);
+ }catch{}}
+ if(!out.length)return;const now=mine();
+ for(const [l,result,done] of out){const d=now.legs.find(y=>y.game===l.game&&y.key===l.key&&y.line===l.line);if(d){d.result=result;d.done=done}}
+ save('scoutiq-mine',now);renderMine();
+}
+let busy=false;
+async function tick(){if(busy||document.hidden)return;busy=true;const v=visiblePanel();try{if(v==='box')await list();if(v==='mine')await mineLive()}finally{busy=false}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;if(b.dataset.view==='box'&&!$('bxDate').value)$('bxDate').value=$('gameDate').value;setTimeout(tick)});
+document.addEventListener('visibilitychange',tick);
+setInterval(tick,20000);
+})();
+
+})();
 </script></body></html>
